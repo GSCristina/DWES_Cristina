@@ -17,3 +17,12 @@ Route::post('/login', [AuthController::class, 'loginUser'])
 Route::get('/user', function (Request $request) {
     return new UserResource($request->user());
 })->middleware('auth:sanctum');
+Route::get('/reports', fn () => ['reports' => ['Report A', 'Report B']])
+    ->middleware(['auth:sanctum', 'abilities:reports:read']);
+
+Route::get('/profile', fn (Request $request) => new UserResource($request->user()))
+    ->middleware(['auth:sanctum', 'abilities:profile:read']);
+Route::middleware('auth:sanctum')->group(function () {
+    Route::delete('/logout', [AuthController::class, 'logout']);
+    Route::delete('/logout-all', [AuthController::class, 'logoutAll']);
+});

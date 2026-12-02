@@ -7,6 +7,7 @@ use App\Http\Resources\UserResource;
 use App\Models\User;
 use App\Http\Requests\LoginRequest;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
 
 class AuthController extends Controller
 {
@@ -35,5 +36,16 @@ public function loginUser(LoginRequest $request)
         'token' => $token->plainTextToken,
         'token_type' => 'Bearer',
     ]);
+}
+public function logout(Request $request)
+{
+    $request->user()->currentAccessToken()->delete();
+    return response()->noContent();
+}
+
+public function logoutAll(Request $request)
+{
+    $request->user()->tokens()->delete();
+    return response()->noContent();
 }
 }
