@@ -12,9 +12,12 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->appendToGroup('api', \App\Http\Middleware\AuditApi::class);
-        $middleware->alias(['client.check'=>\App\Http\Middleware\CheckClient::class]);
-    })
+    $middleware->appendToGroup('api', \App\Http\Middleware\AuditApi::class);
+    $middleware->alias([
+        'client.check' => \App\Http\Middleware\CheckClient::class,
+        'abilities' => \Laravel\Sanctum\Http\Middleware\CheckAbilities::class,
+    ]);
+})
     ->withExceptions(function (Exceptions $exceptions): void {
         //
     })->create();

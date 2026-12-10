@@ -25,4 +25,12 @@ class AuthController extends Controller {
         $token = Auth::guard('web')->user()->createToken('comics',['comics:write'],now()->addHour());
         return response()->json(['token'=>$token->plainTextToken,'token_type'=>'Bearer']);
     }
+    public function logout(Request $request) {
+    $request->user()->currentAccessToken()->delete();
+    return response()->json(['message'=>'Token revocado. Inicia sesión para generar otro.']);
+}
+public function logoutAll(Request $request) {
+    $request->user()->tokens()->delete();
+    return response()->json(['message'=>'Todos los tokens revocados. Inicia sesión de nuevo.']);
+}
 }
